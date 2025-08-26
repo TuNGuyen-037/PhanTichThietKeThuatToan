@@ -1,0 +1,8 @@
+COIN_CHANGE(coins, amount):
+    sort coins in decreasing order
+    result = empty list
+    for each coin in coins:
+        while amount >= coin:
+            add coin to result
+            amount = amount - coin
+    return result

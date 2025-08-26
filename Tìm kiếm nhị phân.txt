@@ -1,0 +1,12 @@
+Tìm kiếm nhị phân là một thuật toán chia để trị để tìm kiếm một phần tử trong mảng đã sắp xếp. Mỗi lần lặp, thuật toán chia đôi mảng và tìm kiếm ở nửa nào có thể chứa phần tử cần tìm.
+
+BINARY_SEARCH(arr, target, low, high):
+    if low > high:
+        return -1
+    mid = (low + high) / 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] > target:
+        return BINARY_SEARCH(arr, target, low, mid - 1)
+    else:
+        return BINARY_SEARCH(arr, target, mid + 1, high)

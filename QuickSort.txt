@@ -1,0 +1,17 @@
+Quicksort là một thuật toán sắp xếp chia để trị, trong đó một phần tử được chọn làm chốt (pivot), sau đó chia mảng thành hai phần dựa trên pivot: các phần tử nhỏ hơn pivot và các phần tử lớn hơn pivot. Sau đó, thuật toán được áp dụng đệ quy cho từng phần.
+
+QUICKSORT(arr, low, high):
+    if low < high:
+        pivot_index = PARTITION(arr, low, high)
+        QUICKSORT(arr, low, pivot_index - 1)
+        QUICKSORT(arr, pivot_index + 1, high)
+
+PARTITION(arr, low, high):
+    pivot = arr[high]
+    i = low - 1
+    for j = low to high - 1:
+        if arr[j] < pivot:
+            i = i + 1
+            SWAP arr[i] with arr[j]
+    SWAP arr[i + 1] with arr[high]
+    return i + 1

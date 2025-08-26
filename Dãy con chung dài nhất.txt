@@ -1,0 +1,18 @@
+LCS(X, Y):
+    m = length(X)
+    n = length(Y)
+    L = 2D array of size (m+1) x (n+1)
+
+    for i = 0 to m:
+        L[i][0] = 0
+    for j = 0 to n:
+        L[0][j] = 0
+
+    for i = 1 to m:
+        for j = 1 to n:
+            if X[i-1] == Y[j-1]:
+                L[i][j] = L[i-1][j-1] + 1
+            else:
+                L[i][j] = max(L[i-1][j], L[i][j-1])
+
+    return L[m][n]
